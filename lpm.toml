@@ -1,0 +1,50 @@
+schema_version = 1
+
+[project]
+package = "lilygo-ui-system-info"
+version = "0.1.0"
+app_id = "cc.lilygo.ui.SystemInfo"
+title = "System Information"
+summary = "View local hardware, storage, and network interfaces"
+description = "Browse the processor, memory, storage volumes, peripherals, buses, and network interfaces reported by this device, with on-demand refresh."
+license = "MIT"
+source_repo = "https://github.com/LILYGO-UI"
+homepage = "https://github.com/LILYGO-UI"
+categories = ["System", "Utilities"]
+permissions = []
+
+[[project.authors]]
+name = "lbuque"
+email = "110239031@qq.com"
+
+[project.assets]
+icon = "assets/app-icon.png"
+
+[[project.assets.screenshots]]
+path = "assets/previews/preview1.png"
+caption = "Landscape view of physical memory and swap space (simulator example)"
+
+[[project.assets.screenshots]]
+path = "assets/previews/portrait.png"
+caption = "Portrait view of the device overview and category list (simulator example)"
+
+[project.compatibility]
+architectures = ["arm64", "riscv64"]
+min_appkit_version = "0.1.0"
+
+[project.launcher]
+order = 90
+
+[build]
+host_preset = "host-simulator"
+cross_preset = "cm0-cross"
+package_dir = "dist"
+
+[deploy]
+host = "raspberrypi.local"
+user = "pi"
+port = 22
+
+[build.cross_presets]
+"arm64" = "cm0-cross"
+"riscv64" = "k230-debian"
